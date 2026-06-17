@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='login.css') }}">
+
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <h1>Login</h1>
+
+    <form id="loginForm">
+
+      <input type="text"
+             placeholder="Roll No"
+             required>
+
+      <input type="password"
+             placeholder="Password"
+             required>
+
+      <button type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <!-- SIGN UP -->
+    <p class="signup-text">
+      Don't have account?
+      <a href="#"
+         onclick="openSignup()">
+         Sign Up
+      </a>
+    </p>
+
+  </div>
+
+  <!-- SIGNUP POPUP -->
+<div class="popup" id="signupPopup">
+
+  <div class="popup-content">
+
+    <span class="close-btn"
+          onclick="closeSignup()">
+          &times;
+    </span>
+
+    <h2>Select Role</h2>
+
+    <button class="role-btn"
+            onclick="openLeaderForm()">
+      Group Leader
+    </button>
+
+    <button class="role-btn"
+            onclick="openMemberForm()">
+      Group Member
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- LEADER FORM -->
+<div class="popup" id="leaderPopup">
+
+  <div class="popup-content">
+
+    <span class="close-btn"
+          onclick="closeLeaderForm()">
+          &times;
+    </span>
+
+    <h2>Leader Sign Up</h2>
+
+    <form id="leaderForm">
+
+      <input type="text"
+             placeholder="Leader Name"
+             required>
+
+      <input type="text"
+             placeholder="Roll No"
+             required>
+
+      <input type="password"
+             placeholder="Password"
+             required>
+
+      <button type="submit"
+              class="role-btn">
+        Create Account
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- MEMBER FORM -->
+<div class="popup" id="memberPopup">
+
+  <div class="popup-content">
+
+    <span class="close-btn"
+          onclick="closeMemberForm()">
+          &times;
+    </span>
+
+    <h2>Member Sign Up</h2>
+
+    <form id="memberForm">
+
+      <input type="text"
+             placeholder="Member Name"
+             required>
+
+      <input type="text"
+             placeholder="Roll No"
+             required>
+
+      <input type="password"
+             placeholder="Password"
+             required>
+
+      <input type="text"
+             placeholder="Leader Name"
+             required>
+
+      <input type="url"
+             placeholder="GitHub Profile Link">
+
+      <input type="url"
+             placeholder="LeetCode Profile Link">
+
+      <input type="url"
+             placeholder="HackerRank Profile Link">
+
+      <button type="submit"
+              class="role-btn">
+        Create Account
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

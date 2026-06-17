@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navy Layout</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Sidebar</h2>
+
+        <div class="box" onclick="showProfileDetails()">Profile</div>
+        <div class="box">Students</div>
+        <div class="box" onclick="showCompanies()">
+    Companies
+        </div>
+        <div class="box">Logout</div>
+
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main">
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboardView">
+
+            <h1>PUCSD</h1>
+            <p>Pune University Computer Science Department</p>
+
+            <div class="leaders-section">
+
+                <h2>Group Leaders</h2>
+
+                <div id="leaderContainer"></div>
+
+            </div>
+
+            <div class="members-section">
+
+                <h2>Group Members</h2>
+
+                <div id="memberContainer"></div>
+
+            </div>
+
+        </div>
+
+        <!-- MEMBERS PAGE -->
+        <div id="membersView" style="display:none;">
+
+            <h2 id="leaderTitle"></h2>
+
+            <button onclick="showDashboard()">
+                ⬅ Back
+            </button>
+
+            <div id="membersList"></div>
+
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profileView" style="display:none;">
+
+            <h1>Member Profile</h1>
+
+            <div id="profileBox"></div>
+
+            <!-- SOCIAL BUTTONS -->
+            <div class="member-buttons">
+
+                <button id="githubBtn">
+                    GitHub
+                </button>
+
+                <button id="projectBtn"onclick="toggleProjectSection()">
+                    Projects
+                </button>
+
+                <button id="hackerrankBtn">
+                    HackerRank
+                </button>
+
+                <button id="leetcodeBtn">
+                    LeetCode
+                </button>
+
+            </div>
+
+            <!-- PROJECT BOX -->
+            <!-- HIDDEN PROJECT SECTION -->
+              <div id="projectSection" style="display:none;">
+
+    <div id="projectContainer">
+
+        <div class="project-card">
+
+            <h2>Project Details</h2>
+
+            <label>Project Title</label>
+            <input id="projectTitle" type="text" placeholder="Enter project title">
+
+            <label>Project Detail</label>
+            <textarea id="projectDetail" placeholder="Enter project description"></textarea>
+
+            <label>Project Link</label>
+            <input id="projectLink" type="text" placeholder="https://yourproject.com">
+
+            <div class="btn-group">
+
+                <button class="btn save"
+                        onclick="saveProject()">
+                    Save Project
+                </button>
+
+                <button class="btn delete"
+                        onclick="deleteProject(this)">
+                    Delete Project
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="add-project-container">
+
+        <button class="add-project-btn"
+                onclick="addProject()">
+            + Add Project
+        </button>
+
+    </div>
+
+    <div id="projectList"></div>
+
+</div>
+            <!-- BACK BUTTON -->
+            <button
+                class="profile-back-btn"
+                onclick="showDashboard()">
+
+                ⬅ Back
+
+            </button>
+
+        </div>
+
+        <!-- COMPANIES PAGE -->
+         <div id="companiesView" style="display:none;">
+
+    <h1>Company Details</h1>
+
+    <button onclick="showDashboard()">
+        ⬅ Back
+    </button>
+
+    <div class="company-form-box">
+
+        <h2>Add Company</h2>
+
+        <label>Company Name</label>
+        <input type="text" id="companyName">
+
+        <label>Company Details</label>
+        <textarea id="companyDetails"></textarea>
+
+        <label>Role Offered</label>
+        <input type="text" id="companyRole">
+
+        <label>Package</label>
+        <input type="text" id="companyPackage">
+
+        <label>Students Placed</label>
+        <textarea id="placedStudents"></textarea>
+
+        <div class="company-btn-group">
+
+            <button onclick="saveCompany()">
+                Save Company
+            </button>
+
+            <button onclick="deleteCompany()">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- PROFILE DETAILS PAGE -->
+<div id="profileDetailsView" style="display:none;">
+
+    <h1>Hey !</h1>
+    <h2> Please Complete Your Profile.</h2>
+
+    <div class="profile-form-box">
+
+    
+        
+
+    </div>
+
+    <button onclick="showDashboard()">
+        ⬅ Back
+    </button>
+
+</div>
+
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
